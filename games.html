@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="styles.css" rel="stylesheet">
+    <title>Games — Novodude</title>
+  </head>
+  <body>
+    <div class="overlay">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="index.html">Novodude</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="hobbies.html">Hobbies</a></li>
+              <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+              <li class="nav-item"><a class="nav-link active" href="games.html">Games</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <div class="page-content">
+        <div class="home_content" style="max-width: 800px;">
+          <h1>Games</h1>
+          <p class="intro">Two little games I put together.</p>
+
+          <!-- COOKIE CLICKER -->
+          <div class="game-section mt-4">
+            <h2 class="game-title">🦆 Duck Clicker</h2>
+            <p class="game-desc">Click the duck to earn cookies. Buy upgrades to click faster.</p>
+
+            <div class="clicker-layout">
+              <div class="clicker-main">
+                <div class="cookie-btn" id="cookieBtn" onclick="clickCookie()">🦆</div>
+                <div class="cookie-count" id="cookieCount">0 cookies</div>
+                <div class="cps-display" id="cpsDisplay">0 per second</div>
+              </div>
+
+              <div class="upgrades-panel">
+                <div class="upgrade-title">Upgrades</div>
+                <div class="upgrade-item" id="upg1">
+                  <div class="upg-info">
+                    <span class="upg-name">Better Beak</span>
+                    <span class="upg-desc">+1 per click</span>
+                  </div>
+                  <button class="upg-btn" onclick="buyUpgrade(1)">
+                    <span id="upg1cost">10</span> 🍪
+                  </button>
+                </div>
+                <div class="upgrade-item" id="upg2">
+                  <div class="upg-info">
+                    <span class="upg-name">Duck Pond</span>
+                    <span class="upg-desc">+1 per second</span>
+                  </div>
+                  <button class="upg-btn" onclick="buyUpgrade(2)">
+                    <span id="upg2cost">50</span> 🍪
+                  </button>
+                </div>
+                <div class="upgrade-item" id="upg3">
+                  <div class="upg-info">
+                    <span class="upg-name">Duck Army</span>
+                    <span class="upg-desc">+5 per second</span>
+                  </div>
+                  <button class="upg-btn" onclick="buyUpgrade(3)">
+                    <span id="upg3cost">200</span> 🍪
+                  </button>
+                </div>
+                <div class="upgrade-item" id="upg4">
+                  <div class="upg-info">
+                    <span class="upg-name">Quack Factory</span>
+                    <span class="upg-desc">+20 per second</span>
+                  </div>
+                  <button class="upg-btn" onclick="buyUpgrade(4)">
+                    <span id="upg4cost">1000</span> 🍪
+                  </button>
+                </div>
+                <div class="upgrade-item" id="upg5">
+                  <div class="upg-info">
+                    <span class="upg-name">Mega Quack</span>
+                    <span class="upg-desc">+10 per click</span>
+                  </div>
+                  <button class="upg-btn" onclick="buyUpgrade(5)">
+                    <span id="upg5cost">500</span> 🍪
+                  </button>
+                </div>
+                <button class="reset-btn mt-2" onclick="resetClicker()">reset</button>
+              </div>
+            </div>
+          </div>
+
+          <hr class="game-divider">
+
+          <!-- TIC TAC TOE -->
+          <div class="game-section mt-4">
+            <h2 class="game-title">✗ Tic Tac Toe</h2>
+            <p class="game-desc">You are X. The AI is O. It uses minimax — good luck.</p>
+
+            <div class="xo-layout">
+              <div>
+                <div class="xo-board" id="xoBoard">
+                  <div class="xo-cell" onclick="xoClick(0)"></div>
+                  <div class="xo-cell" onclick="xoClick(1)"></div>
+                  <div class="xo-cell" onclick="xoClick(2)"></div>
+                  <div class="xo-cell" onclick="xoClick(3)"></div>
+                  <div class="xo-cell" onclick="xoClick(4)"></div>
+                  <div class="xo-cell" onclick="xoClick(5)"></div>
+                  <div class="xo-cell" onclick="xoClick(6)"></div>
+                  <div class="xo-cell" onclick="xoClick(7)"></div>
+                  <div class="xo-cell" onclick="xoClick(8)"></div>
+                </div>
+                <p class="xo-status" id="xoStatus">Your turn — you are X</p>
+                <button class="reset-btn mt-2" onclick="resetXO()">new game</button>
+              </div>
+
+              <div class="xo-score">
+                <div class="score-box">
+                  <span class="score-label">You (X)</span>
+                  <span class="score-num" id="scoreX">0</span>
+                </div>
+                <div class="score-box">
+                  <span class="score-label">Draws</span>
+                  <span class="score-num" id="scoreDraw">0</span>
+                </div>
+                <div class="score-box">
+                  <span class="score-label">AI (O)</span>
+                  <span class="score-num" id="scoreO">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="games.js"></script>
+  </body>
+</html>

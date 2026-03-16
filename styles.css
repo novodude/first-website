@@ -1,0 +1,466 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --color-deep-crimson: #5E0006;
+  --color-blood-red: #9B0F06;
+  --color-burnt-orange: #D53E0F;
+  --color-rust: #B8360D;
+  --color-cream: #EED9B9;
+  --color-dark-crimson: #3A0004;
+  --color-pale-cream: #F7EDD8;
+  --color-warm-brown: #8B4513;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: repeating-linear-gradient(45deg,
+      var(--color-blood-red),
+      var(--color-blood-red) 30px,
+      var(--color-burnt-orange) 30px,
+      var(--color-burnt-orange) 60px);
+}
+
+.overlay {
+  min-height: 100vh;
+  background: rgba(238, 217, 185, 0.4);
+}
+
+/* ── Navbar ── */
+.navbar {
+  background-color: var(--color-deep-crimson);
+  --bs-navbar-color: var(--color-cream);
+  --bs-navbar-hover-color: var(--color-pale-cream);
+  --bs-navbar-active-color: var(--color-pale-cream);
+  --bs-navbar-brand-color: var(--color-cream);
+  --bs-navbar-brand-hover-color: var(--color-pale-cream);
+  --bs-navbar-toggler-border-color: var(--color-cream);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+}
+
+/* ── Page layout ── */
+.page-content {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem 3rem;
+}
+
+/* ── Content box ── */
+.home_content {
+  background: rgba(238, 217, 185, 0.45);
+  border: 1px solid rgba(94, 0, 6, 0.3);
+  border-radius: 10px;
+  padding: 2rem 2.5rem;
+  width: 100%;
+  max-width: 650px;
+}
+
+.home_content h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  color: var(--color-deep-crimson);
+  margin-bottom: 1rem;
+}
+
+.home_content h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  color: var(--color-deep-crimson);
+  margin-bottom: 0.75rem;
+}
+
+p.intro {
+  color: var(--color-dark-crimson);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Duck / home ── */
+.duck-wrap {
+  margin: 1.5rem 0 0.5rem;
+  text-align: center;
+}
+
+.duck-img {
+  width: 220px;
+  cursor: pointer;
+  transition: transform 0.1s;
+  display: block;
+  margin: 0 auto;
+}
+
+.duck-img:active {
+  transform: scale(0.95);
+}
+
+.click-hint {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--color-rust);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.quick-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+
+.ql-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  background: var(--color-deep-crimson);
+  color: var(--color-cream);
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.ql-btn:hover {
+  background: var(--color-blood-red);
+  color: var(--color-pale-cream);
+}
+
+/* ── Accordion ── */
+.novo-accordion {
+  background: transparent;
+  border: 1px solid rgba(94, 0, 6, 0.25) !important;
+  border-radius: 6px !important;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.novo-acc-btn {
+  background: rgba(94, 0, 6, 0.15) !important;
+  color: var(--color-dark-crimson) !important;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  box-shadow: none !important;
+}
+
+.novo-acc-btn:not(.collapsed) {
+  background: rgba(94, 0, 6, 0.3) !important;
+  color: var(--color-deep-crimson) !important;
+}
+
+.novo-acc-btn::after {
+  filter: invert(20%) sepia(80%) saturate(500%) hue-rotate(330deg);
+}
+
+.novo-acc-body {
+  background: rgba(238, 217, 185, 0.3);
+  color: var(--color-dark-crimson);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ── Projects ── */
+.project-card {
+  background: rgba(94, 0, 6, 0.1);
+  border: 1px solid rgba(94, 0, 6, 0.25);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-header {
+  margin-bottom: 0.75rem;
+}
+
+.project-tag {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  background: var(--color-deep-crimson);
+  color: var(--color-cream);
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.project-card p {
+  color: var(--color-dark-crimson);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.project-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.feature-row {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 12px;
+}
+
+.feature-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--color-deep-crimson);
+  min-width: 100px;
+  padding-top: 2px;
+}
+
+.feature-desc {
+  color: var(--color-dark-crimson);
+  line-height: 1.5;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-tech span {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  background: rgba(94, 0, 6, 0.2);
+  color: var(--color-deep-crimson);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* ── Games ── */
+.game-section {
+  margin-bottom: 1.5rem;
+}
+
+.game-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  color: var(--color-deep-crimson);
+  margin-bottom: 0.4rem;
+}
+
+.game-desc {
+  color: var(--color-dark-crimson);
+  font-size: 13px;
+  margin-bottom: 1.25rem;
+}
+
+.game-divider {
+  border-color: rgba(94, 0, 6, 0.3);
+  margin: 2rem 0;
+}
+
+/* Cookie clicker */
+.clicker-layout {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.clicker-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cookie-btn {
+  font-size: 72px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.08s;
+  line-height: 1;
+}
+
+.cookie-btn:active {
+  transform: scale(0.88);
+}
+
+.cookie-count {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--color-deep-crimson);
+}
+
+.cps-display {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--color-rust);
+}
+
+.upgrades-panel {
+  flex: 1;
+  min-width: 200px;
+}
+
+.upgrade-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--color-deep-crimson);
+  margin-bottom: 0.75rem;
+}
+
+.upgrade-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(94, 0, 6, 0.1);
+  border: 1px solid rgba(94, 0, 6, 0.2);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.upg-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.upg-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--color-deep-crimson);
+}
+
+.upg-desc {
+  font-size: 11px;
+  color: var(--color-rust);
+}
+
+.upg-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  background: var(--color-deep-crimson);
+  color: var(--color-cream);
+  border: none;
+  border-radius: 4px;
+  padding: 5px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.upg-btn:hover {
+  background: var(--color-blood-red);
+}
+
+.upg-btn:disabled {
+  background: rgba(94, 0, 6, 0.3);
+  cursor: not-allowed;
+}
+
+.reset-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  background: transparent;
+  color: var(--color-rust);
+  border: 1px solid var(--color-rust);
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: var(--color-rust);
+  color: var(--color-cream);
+}
+
+/* Tic tac toe */
+.xo-layout {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.xo-board {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  grid-template-rows: repeat(3, 80px);
+  gap: 6px;
+}
+
+.xo-cell {
+  width: 80px;
+  height: 80px;
+  background: rgba(94, 0, 6, 0.15);
+  border: 2px solid rgba(94, 0, 6, 0.35);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--color-deep-crimson);
+  transition: background 0.1s;
+}
+
+.xo-cell:hover {
+  background: rgba(94, 0, 6, 0.25);
+}
+
+.xo-cell.taken {
+  cursor: default;
+}
+
+.xo-cell.x-cell {
+  color: var(--color-deep-crimson);
+}
+
+.xo-cell.o-cell {
+  color: var(--color-burnt-orange);
+}
+
+.xo-cell.win-cell {
+  background: rgba(94, 0, 6, 0.4);
+}
+
+.xo-status {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--color-dark-crimson);
+  margin-top: 0.75rem;
+  line-height: 1.6;
+}
+
+.xo-score {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.score-box {
+  background: rgba(94, 0, 6, 0.1);
+  border: 1px solid rgba(94, 0, 6, 0.2);
+  border-radius: 6px;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 90px;
+}
+
+.score-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--color-rust);
+}
+
+.score-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 22px;
+  color: var(--color-deep-crimson);
+}
